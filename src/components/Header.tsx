@@ -1,6 +1,7 @@
 import { BookOpen, Compass, Flame, LogOut, Moon, RotateCw, Sun, Volume2, VolumeX } from 'lucide-react';
 import type { AppRoute } from '../types/chess';
 import type { AuthUser, SyncState } from '../utils/cloudSync';
+import logoImg from '../assets/images/logo.jpg';
 
 interface HeaderProps {
   route: AppRoute;
@@ -17,32 +18,15 @@ interface HeaderProps {
   onSignOut: () => void;
 }
 
-/** Custom minimalist geometric chess knight logo mark */
+/** OpeningMap crest logo mark */
 function KnightLogo() {
   return (
-    <svg
-      width="26"
-      height="26"
-      viewBox="0 0 28 28"
-      fill="none"
+    <img
+      src={logoImg}
+      alt=""
       aria-hidden="true"
-      className="h-6 w-6 shrink-0 sm:h-[26px] sm:w-[26px]"
-    >
-      <rect
-        x="1"
-        y="1"
-        width="26"
-        height="26"
-        rx="7"
-        fill="var(--surface-elevated)"
-        stroke="var(--border-subtle)"
-        strokeWidth="1.25"
-      />
-      <path
-        d="M9.5 21.5h9v-1.75c0-.6-.45-1.1-1.05-1.18l-1.55-.2c-.65-.08-1.08-.7-.92-1.34.48-1.92 1.72-4.08 2.02-5.78.22-1.25-.2-2.6-1.08-3.42-.68-.63-1.58-1.02-2.56-1.08l-.36-1.25c-.08-.28-.42-.38-.64-.18L11.2 6.5c-1.15.65-2.25 1.88-2.92 3.15l-.72 1.38c-.18.35-.05.78.3.96l1.36.68c.36.18.8.06 1.01-.28l.62-.98c.38-.6 1.25-.45 1.43.23.22.84-.22 2.2-1.35 3.65-1.08 1.38-1.43 2.72-1.43 4.06V21.5Z"
-        fill="var(--accent)"
-      />
-    </svg>
+      className="h-7 w-7 shrink-0 rounded-lg object-cover ring-1 ring-[var(--border-subtle)] sm:h-8 sm:w-8"
+    />
   );
 }
 
