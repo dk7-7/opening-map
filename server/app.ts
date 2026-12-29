@@ -7,7 +7,7 @@ import {
   isGoogleAuthConfigured,
   setOAuthStateCookie,
   setSessionCookie,
-} from './auth';
+} from './auth.js';
 import {
   ensureSchema,
   getPlayerData,
@@ -15,7 +15,7 @@ import {
   savePlayerData,
   upsertUser,
   type PlayerDataPayload,
-} from './db';
+} from './db.js';
 
 const LICHESS_EXPLORER_ORIGIN = 'https://explorer.lichess.ovh';
 const CACHE_TTL_MS = 1000 * 60 * 60 * 12; // 12 hours

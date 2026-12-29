@@ -1,7 +1,7 @@
 import crypto from 'node:crypto';
 import type { Request, Response } from 'express';
 import { OAuth2Client } from 'google-auth-library';
-import type { AuthUser } from './db';
+import type { AuthUser } from './db.js';
 
 const SESSION_COOKIE = 'openingmap_session';
 const OAUTH_STATE_COOKIE = 'openingmap_oauth_state';

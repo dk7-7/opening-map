@@ -3,8 +3,8 @@ import express from 'express';
 import path from 'node:path';
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { createApiApp } from './server/app';
-import { ensureSchema, isDbConfigured } from './server/db';
+import { createApiApp } from './server/app.js';
+import { ensureSchema, isDbConfigured } from './server/db.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
