@@ -1,0 +1,255 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  --canvas: #f7f5f0;
+  --surface: #ffffff;
+  --surface-elevated: #f0ede6;
+  --surface-muted: #e8e4da;
+  --border-subtle: #e2ddd3;
+  --border-strong: #c9c2b4;
+  --text-primary: #141517;
+  --text-secondary: #4a4d54;
+  --text-muted: #6f737d;
+  --accent: #1b6b46;
+  --accent-solid: #1b6b46;
+  --accent-solid-hover: #145336;
+  --accent-contrast: #ffffff;
+  --accent-soft: rgba(27, 107, 70, 0.08);
+  --accent-border: rgba(27, 107, 70, 0.28);
+  --accent-hover: #145336;
+  --secondary: #2b547e;
+  --secondary-soft: rgba(43, 84, 126, 0.09);
+  --gold: #b45309;
+  --gold-soft: rgba(180, 83, 9, 0.09);
+  --learned: #1b6b46;
+  --weak: #b45309;
+  --danger: #b91c1c;
+  --danger-soft: rgba(185, 28, 28, 0.08);
+  --hero-grid: rgba(20, 21, 23, 0.036);
+  --board-bezel: #e7e2d8;
+}
+
+.dark {
+  --canvas: #0c0d0f;
+  --surface: #131518;
+  --surface-elevated: #1b1e23;
+  --surface-muted: #17191d;
+  --border-subtle: #262930;
+  --border-strong: #373c46;
+  --text-primary: #f2efe9;
+  --text-secondary: #a1a1aa;
+  --text-muted: #8d93a0;
+  --accent: #34d399;
+  --accent-solid: #2ebd85;
+  --accent-solid-hover: #47d19c;
+  --accent-contrast: #062116;
+  --accent-soft: rgba(52, 211, 153, 0.10);
+  --accent-border: rgba(52, 211, 153, 0.30);
+  --accent-hover: #6ee7b7;
+  --secondary: #7aa2d4;
+  --secondary-soft: rgba(122, 162, 212, 0.12);
+  --gold: #d4a853;
+  --gold-soft: rgba(212, 168, 83, 0.12);
+  --learned: #34d399;
+  --weak: #d4a853;
+  --danger: #f87171;
+  --danger-soft: rgba(248, 113, 113, 0.12);
+  --hero-grid: rgba(242, 239, 233, 0.028);
+  --board-bezel: #181a1f;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--canvas);
+    color: var(--text-primary);
+    scroll-behavior: smooth;
+    color-scheme: light;
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
+  ::selection {
+    background-color: var(--accent-soft);
+    color: var(--text-primary);
+  }
+
+  button,
+  [role="button"],
+  [role="tab"] {
+    -webkit-user-select: none;
+    user-select: none;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  body {
+    background-color: var(--canvas);
+    color: var(--text-primary);
+    min-height: 100vh;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  button,
+  a,
+  input,
+  select {
+    transition-property: background-color, border-color, color, opacity, transform, box-shadow;
+    transition-duration: 180ms;
+    transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle architectural chessboard background for the hero */
+.hero-board-grid {
+  background-image:
+    linear-gradient(45deg, var(--hero-grid) 25%, transparent 25%),
+    linear-gradient(-45deg, var(--hero-grid) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, var(--hero-grid) 75%),
+    linear-gradient(-45deg, transparent 75%, var(--hero-grid) 75%);
+  background-size: 52px 52px;
+  background-position: 0 0, 0 26px, 26px -26px, -26px 0;
+}
+
+/* Tactile tournament chessboard frame */
+.board-frame {
+  background-color: var(--board-bezel);
+  border: 1px solid var(--border-strong);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 18px 40px -16px rgba(0, 0, 0, 0.38);
+}
+
+/* Editorial hairline card polish */
+.atelier-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+.dark .atelier-card {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03), 0 8px 24px -16px rgba(0, 0, 0, 0.6);
+}
+
+/* Subtle compositor-only micro-animations */
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes boardShake {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-5px);
+  }
+  40% {
+    transform: translateX(5px);
+  }
+  65% {
+    transform: translateX(-3px);
+  }
+  85% {
+    transform: translateX(3px);
+  }
+}
+
+@keyframes correctPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.45);
+  }
+  100% {
+    box-shadow: 0 0 0 12px rgba(52, 211, 153, 0);
+  }
+}
+
+.animate-enter {
+  animation: fadeSlideUp 280ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-shake {
+  animation: boardShake 320ms cubic-bezier(0.36, 0.07, 0.19, 0.97);
+}
+
+.animate-correct-pulse {
+  animation: correctPulse 460ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Smooth CSS grid accordion without layout thrashing */
+.accordion-content {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.accordion-content[data-open='true'] {
+  grid-template-rows: 1fr;
+}
+
+.accordion-inner {
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+  }
+}
+
+/* Subtle custom scrollbars for tree & move list */
+.clean-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.clean-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.clean-scroll::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 999px;
+}
